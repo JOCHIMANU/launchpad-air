@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launchpad Air — boombap con las manos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Launchpad Air</h1>
+    <button id="btnCam" class="primary">Activar cámara</button>
+    <label>Cuadrícula
+      <select id="grid">
+        <option value="4">4 pads</option>
+        <option value="6">6 pads</option>
+        <option value="8">8 pads</option>
+        <option value="9">9 pads</option>
+        <option value="12">12 pads</option>
+        <option value="16">16 pads</option>
+      </select>
+    </label>
+    <label>Tocar con
+      <select id="mode">
+        <option value="pellizco">Pellizco (pulgar + índice)</option>
+        <option value="golpe">Golpe hacia abajo</option>
+      </select>
+    </label>
+    <label>Dedos
+      <select id="fingers">
+        <option value="8">Índice</option>
+        <option value="8,12">Índice y medio</option>
+        <option value="8,12,16,20">Cuatro dedos</option>
+      </select>
+    </label>
+    <label>Sensibilidad <input id="sens" type="range" min="1" max="10" value="6"></label>
+    <button id="btnLoad">Cargar sonidos</button>
+    <input id="fileMany" type="file" accept="audio/*,.mp3" multiple hidden>
+    <input id="fileOne" type="file" accept="audio/*,.mp3" hidden>
+    <span id="status">Puedes tocar ya con ratón o teclado.</span>
+  </header>
+
+  <main>
+    <div id="stage">
+      <video id="video" autoplay playsinline muted></video>
+
+      <div id="controls">
+        <button id="btnPlay" data-hit>▶ Play</button>
+        <button id="btnRec" data-hit>● Rec</button>
+        <button id="btnBank" data-hit>Banco A</button>
+        <div class="knob" data-knob="bpm" data-hit></div>
+        <div class="knob" data-knob="swing" data-hit></div>
+        <div class="knob" data-knob="filter" data-hit></div>
+        <div class="knob" data-knob="pitch" data-hit></div>
+        <div class="knob" data-knob="vol" data-hit></div>
+        <div class="knob" data-knob="vinyl" data-hit></div>
+      </div>
+
+      <div id="pads"></div>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <section id="seq">
+      <div class="seqHead">
+        <strong id="selName"></strong>
+        <button id="btnOne">Cambiar sonido</button>
+        <button id="btnClearPad">Borrar pista</button>
+        <button id="btnClearAll">Borrar todo el patrón</button>
+        <button id="btnDemo">Ritmo boombap de ejemplo</button>
+      </div>
+      <div id="steps"></div>
+      <p class="help">Teclado: <kbd>1234</kbd> <kbd>QWER</kbd> <kbd>ASDF</kbd> <kbd>ZXCV</kbd> pads · <kbd>Espacio</kbd> play/stop.
+      Perillas: pellizca y sube o baja (o arrastra con el ratón). Arrastra un mp3 sobre un pad para cargarlo.</p>
+    </section>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="hands.js"></script>
+</body>
+</html>

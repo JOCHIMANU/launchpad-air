@@ -1,0 +1,10 @@
+# Se regeneran con npm install / npm run dist
+node_modules/
+vendor/
+dist/
+
+# Tus sonidos (evita publicar samples con derechos de autor)
+*.mp3
+*.wav
+
+.claude/

@@ -1,0 +1,28 @@
+{
+  "name": "launchpad-air",
+  "productName": "Launchpad Air",
+  "version": "1.0.0",
+  "description": "Launchpad que se toca con las manos",
+  "main": "main.js",
+  "scripts": {
+    "postinstall": "node scripts/setup.js",
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "local.launchpadair",
+    "files": [
+      "main.js",
+      "src/**",
+      "vendor/**"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "0.10.14",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
